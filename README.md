@@ -55,7 +55,7 @@ Los [parámetros históricos](sql/queries/parametros_historicos.json) acompañan
 
 Participé en el diseño relacional y las decisiones sobre estructura y relaciones. Desarrollé y modifiqué consultas SQL, analicé planes de ejecución y ejecuté y validé scripts Python de procesamiento, carga y comprobación. También participé en la administración y las pruebas de respaldo, restauración e integridad.
 
-El diseño, código y resultados forman parte de un trabajo en equipo. Las cifras y comparaciones de este repositorio se atribuyen al proyecto colectivo. [Permisos y atribución pendientes](docs/publicacion.md).
+El diseño, código y resultados forman parte de un trabajo en equipo. Las cifras y comparaciones de este repositorio se atribuyen al proyecto colectivo.(docs/publicacion.md).
 
 ## Estructura
 
