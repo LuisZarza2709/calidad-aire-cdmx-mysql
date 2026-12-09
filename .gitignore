@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+*.py[cod]
+data/local/
+backups/
+*.sql.gz
+*.zip
+*.mp4
+*.mkv
+*.pem
+*.key
+my.ini
+my.cnf
+logs/

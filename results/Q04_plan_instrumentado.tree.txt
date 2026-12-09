@@ -1,0 +1,10 @@
+-> Sort: i.etiqueta_region, v.encabezado_original  (actual time=336..336 rows=30 loops=1)
+    -> Table scan on <temporary>  (actual time=336..336 rows=30 loops=1)
+        -> Aggregate using temporary table  (actual time=336..336 rows=30 loops=1)
+            -> Nested loop inner join  (cost=2180 rows=4719) (actual time=0.335..240 rows=42480 loops=1)
+                -> Nested loop inner join  (cost=529 rows=4719) (actual time=0.303..62.5 rows=42480 loops=1)
+                    -> Filter: ((f.fecha_literal >= '2022-01-01T00:00:00') and (f.fecha_literal < '2023-01-01T00:00:00'))  (cost=16.3 rows=157) (actual time=0.216..2.71 rows=1416 loops=1)
+                        -> Index lookup on f using PRIMARY (archivo_id=2)  (cost=16.3 rows=1416) (actual time=0.21..1.6 rows=1416 loops=1)
+                    -> Index lookup on i using PRIMARY (archivo_id=2)  (cost=0.276 rows=30) (actual time=0.0127..0.0375 rows=30 loops=1416)
+                -> Single-row index lookup on v using PRIMARY (archivo_id=2, id_original=f.id_original, encabezado_original=i.encabezado_original)  (cost=0.25 rows=1) (actual time=0.00377..0.00384 rows=1 loops=42480)
+

@@ -1,0 +1,7 @@
+# Reproducción y procedencia
+
+- El DDL se adaptó al nombre local calidad_aire_demo. Las consultas conservan la lógica académica; se ajustó la capitalización de las tablas para coincidir con el DDL, también en sistemas sensibles a mayúsculas.
+- El diagnóstico procede de 02_diagnostico_fuentes.py, con ruta relativa para RAMA.csv, Indice_Calidad_Aire_2022.csv e INEGI_CDMX.zip. La ruta esperada es data/local/ desde la raíz. En Windows puede invocar el Python 3.12 instalado con su ruta o con el lanzador py cuando esté disponible.
+- carga_validaciones.py extrae lectura con encabezados comprobados y validación decimal exacta de 04_simulacion_carga_fuentes.py. La carga histórica completa utilizaba lógica adicional de transformación, transacción y comprobación del contrato.
+- auditoria_sql.py extrae la generación de SELECT de validar_integridad.py y comparar_contenido_f5.py. Sus entradas deben proceder de metadatos comprobados o del contrato del esquema. Si se integran en un ejecutor, valide identidad, alcance y permisos, y use una transacción de lectura con instantánea consistente. Estos extractos no implementan la ejecución histórica.
+- Los planes y métricas de results/ son evidencia de ejecuciones previas sobre datos reales. El ejemplo sintético demuestra la semántica de Q04, no sustituye el conjunto histórico. La demostración sintética se ejecutó una vez en MySQL 8.0.41, en una instancia temporal sin acceso de red. Q04 y Q04-C devolvieron el mismo grupo (2 posiciones, 1 valor presente y 1 NULL).

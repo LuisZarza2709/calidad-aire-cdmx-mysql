@@ -1,0 +1,13 @@
+-> Sort: i.etiqueta_region, a.encabezado_original  (actual time=142..142 rows=30 loops=1)
+    -> Stream results  (cost=363 rows=0) (actual time=142..142 rows=30 loops=1)
+        -> Nested loop inner join  (cost=363 rows=0) (actual time=142..142 rows=30 loops=1)
+            -> Covering index scan on i using ix_f08  (cost=3.25 rows=30) (actual time=0.0383..0.0737 rows=30 loops=1)
+            -> Index lookup on a using <auto_key0> (archivo_id=i.archivo_id, encabezado_original=i.encabezado_original)  (cost=0.253..12.1 rows=47.9) (actual time=4.73..4.73 rows=1 loops=30)
+                -> Materialize  (cost=0..0 rows=0) (actual time=142..142 rows=30 loops=1)
+                    -> Table scan on <temporary>  (actual time=142..142 rows=30 loops=1)
+                        -> Aggregate using temporary table  (actual time=142..142 rows=30 loops=1)
+                            -> Nested loop inner join  (cost=536 rows=4792) (actual time=0.104..86.6 rows=42480 loops=1)
+                                -> Filter: ((f.fecha_literal >= '2022-01-01T00:00:00') and (f.fecha_literal < '2023-01-01T00:00:00'))  (cost=16.3 rows=157) (actual time=0.0746..2.38 rows=1416 loops=1)
+                                    -> Index lookup on f using PRIMARY (archivo_id=2)  (cost=16.3 rows=1416) (actual time=0.0716..1.47 rows=1416 loops=1)
+                                -> Index lookup on v using PRIMARY (archivo_id=2, id_original=f.id_original)  (cost=0.277 rows=30.5) (actual time=0.0363..0.0547 rows=30 loops=1416)
+

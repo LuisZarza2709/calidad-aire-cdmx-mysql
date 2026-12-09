@@ -1,0 +1,123 @@
+---
+title: "Diagrama E-R completo · Proyecto Final — Administración de Bases de Datos"
+---
+erDiagram
+    direction LR
+    %% Los tipos describen dominios lógicos. La elección de tipos MySQL queda para diseño físico.
+    %% VariableFuente: especialización total y disjunta, determinada por la familia del recurso.
+    %% ValorICA: cada fila tiene una posición por encabezado del mismo archivo; NULL conserva la celda vacía.
+    %% Ambas áreas: FK (edicion_id, capa_id) hacia la superclave de CapaGeoestadistica.
+    %% AreaMunicipalEdicion: FK (edicion_id, cve_ent) hacia AreaEstatalEdicion.
+    %% Validar nivel de la capa y cotejar la clave del área con el miembro original.
+    RecursoFuente {
+        int recurso_id PK
+        text familia_fuente
+        text editor
+        text titulo
+        text url_publicacion
+    }
+    %% ArchivoFuente: U1 = UNIQUE (recurso_id, archivo_id), superclave de referencia.
+    %% FK1 = (recurso_id, archivo_predecesor_id) -> ArchivoFuente(recurso_id, archivo_id).
+    %% recurso_id es obligatorio. Un predecesor NULL omite la referencia.
+    %% FK1 garantiza el mismo recurso. La cronología y la ausencia de ciclos son reglas aparte.
+    ArchivoFuente {
+        int archivo_id PK "U1"
+        int recurso_id FK "Obligatorio, U1 y FK1"
+        int archivo_predecesor_id FK "FK1, admite NULL"
+        text nombre_original
+        text sha256 "Huella repetible"
+        text origen_descarga
+        date fecha_obtencion
+        text version_publicada
+    }
+    Contaminante {
+        int contaminante_id PK
+        text codigo_canonico "CA condicionada"
+        text nombre_canonico
+    }
+    VariableFuente {
+        int archivo_id PK, FK
+        text encabezado_original PK
+        int contaminante_id FK
+        text unidad_documentada "Opcional"
+        text metodo_documentado "Opcional"
+        text referencia_documental "Opcional"
+    }
+    VariableRAMA {
+        int archivo_id PK, FK
+        text encabezado_original PK, FK
+    }
+    RegionICA {
+        int archivo_id PK, FK
+        text etiqueta_region PK
+    }
+    VariableICA {
+        int archivo_id PK, FK
+        text encabezado_original PK, FK
+        text etiqueta_region FK
+    }
+    ValorRAMA {
+        int archivo_id PK, FK
+        date fecha_reportada PK
+        text encabezado_original PK, FK
+        number valor_reportado
+    }
+    FilaICA {
+        int archivo_id PK, FK "Componente de CA condicionada"
+        text id_original PK
+        text fecha_literal "Componente de CA condicionada"
+        int hora_reportada "Componente de CA condicionada, conserva 24"
+    }
+    ValorICA {
+        int archivo_id PK, FK
+        text id_original PK, FK
+        text encabezado_original PK, FK
+        number valor_reportado "Admite NULL"
+    }
+    EdicionGeoestadistica {
+        int edicion_id PK
+        text denominacion
+        date fecha_referencia
+        text revision_publicada
+    }
+    CapaGeoestadistica {
+        int capa_id PK "Componente de superclave de referencia"
+        int edicion_id FK "Componente de superclave de referencia"
+        text nivel
+        int archivo_id FK "Componente de CA condicionada"
+        text ruta_miembro "Componente de CA condicionada"
+        text definicion_crs_origen
+    }
+    AreaEstatalEdicion {
+        int edicion_id PK, FK
+        text cve_ent PK
+        int capa_id FK
+        text nombre_geografico
+        geometry geometria_original
+    }
+    AreaMunicipalEdicion {
+        int edicion_id PK, FK
+        text cve_ent PK, FK
+        text cve_mun PK
+        int capa_id FK
+        text nombre_geografico
+        geometry geometria_original
+    }
+    RecursoFuente ||..o{ ArchivoFuente : "publica"
+    ArchivoFuente o|..o{ ArchivoFuente : "predecesor del mismo recurso, FK1 a U1"
+    ArchivoFuente ||--o{ VariableFuente : "documenta encabezados"
+    Contaminante ||..o{ VariableFuente : "identifica contaminante"
+    VariableFuente ||--o| VariableRAMA : "subtipo RAMA"
+    VariableFuente ||--o| VariableICA : "subtipo ICA"
+    ArchivoFuente ||--o{ RegionICA : "archivo ICA define regiones"
+    RegionICA ||..o{ VariableICA : "region del mismo archivo"
+    VariableRAMA ||--o{ ValorRAMA : "define valor diario"
+    ArchivoFuente ||--o{ FilaICA : "archivo ICA contiene filas"
+    FilaICA ||--o{ ValorICA : "contiene posiciones"
+    VariableICA ||--o{ ValorICA : "define posiciones"
+    EdicionGeoestadistica ||..o{ CapaGeoestadistica : "versiona capas"
+    ArchivoFuente ||..o{ CapaGeoestadistica : "contiene miembro original"
+    EdicionGeoestadistica ||--o{ AreaEstatalEdicion : "versiona areas estatales"
+    CapaGeoestadistica ||..o{ AreaEstatalEdicion : "capa estatal de la misma edicion"
+    CapaGeoestadistica ||..o{ AreaMunicipalEdicion : "capa municipal de la misma edicion"
+    AreaEstatalEdicion ||--o{ AreaMunicipalEdicion : "agrupa en la misma edicion"

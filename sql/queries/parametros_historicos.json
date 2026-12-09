@@ -1,0 +1,42 @@
+{
+  "Q01": {
+    "archivo_rama": 1,
+    "encabezado": {
+      "hex": "434f"
+    },
+    "inicio_rama": {
+      "date": "2022-01-01"
+    },
+    "fin_rama": {
+      "date": "2022-02-01"
+    }
+  },
+  "Q02": {
+    "archivo_rama": 1,
+    "codigo": {
+      "hex": "434f"
+    },
+    "inicio_rama": {
+      "date": "2022-01-01"
+    },
+    "fin_rama": {
+      "date": "2023-01-01"
+    }
+  },
+  "Q03": {
+    "archivo_ica": 2,
+    "fecha_literal": "2022-01-01T00:00:00",
+    "region": {
+      "hex": "43656e74726f"
+    }
+  },
+  "Q04": {
+    "archivo_ica": 2,
+    "inicio_literal": "2022-01-01T00:00:00",
+    "fin_literal": "2023-01-01T00:00:00"
+  },
+  "Q05": {
+    "edicion": 1,
+    "entidad": "09"
+  }
+}

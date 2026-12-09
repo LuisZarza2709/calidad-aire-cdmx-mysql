@@ -1,0 +1,164 @@
+{
+  "query_block": {
+    "select_id": 1,
+    "cost_info": {
+      "query_cost": "506.30"
+    },
+    "ordering_operation": {
+      "using_temporary_table": true,
+      "using_filesort": true,
+      "nested_loop": [
+        {
+          "table": {
+            "table_name": "i",
+            "access_type": "index",
+            "possible_keys": [
+              "PRIMARY",
+              "ix_f08"
+            ],
+            "key": "ix_f08",
+            "used_key_parts": [
+              "archivo_id",
+              "etiqueta_region"
+            ],
+            "key_length": "74",
+            "rows_examined_per_scan": 30,
+            "rows_produced_per_join": 30,
+            "filtered": "100.00",
+            "using_index": true,
+            "cost_info": {
+              "read_cost": "0.25",
+              "eval_cost": "3.00",
+              "prefix_cost": "3.25",
+              "data_read_per_join": "6K"
+            },
+            "used_columns": [
+              "archivo_id",
+              "encabezado_original",
+              "etiqueta_region"
+            ]
+          }
+        },
+        {
+          "table": {
+            "table_name": "a",
+            "access_type": "ref",
+            "possible_keys": [
+              "<auto_key0>"
+            ],
+            "key": "<auto_key0>",
+            "used_key_parts": [
+              "archivo_id",
+              "encabezado_original"
+            ],
+            "key_length": "138",
+            "ref": [
+              "administracion_bases_datos_prueba_f6.i.archivo_id",
+              "administracion_bases_datos_prueba_f6.i.encabezado_original"
+            ],
+            "rows_examined_per_scan": 47,
+            "rows_produced_per_join": 1437,
+            "filtered": "100.00",
+            "cost_info": {
+              "read_cost": "359.32",
+              "eval_cost": "143.73",
+              "prefix_cost": "506.30",
+              "data_read_per_join": "224K"
+            },
+            "used_columns": [
+              "archivo_id",
+              "encabezado_original",
+              "posiciones",
+              "valores_presentes"
+            ],
+            "materialized_from_subquery": {
+              "using_temporary_table": true,
+              "dependent": false,
+              "cacheable": true,
+              "query_block": {
+                "select_id": 2,
+                "cost_info": {
+                  "query_cost": "661.92"
+                },
+                "grouping_operation": {
+                  "using_temporary_table": true,
+                  "using_filesort": false,
+                  "nested_loop": [
+                    {
+                      "table": {
+                        "table_name": "f",
+                        "access_type": "ref",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "CA2"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "archivo_id"
+                        ],
+                        "key_length": "8",
+                        "ref": [
+                          "const"
+                        ],
+                        "rows_examined_per_scan": 1416,
+                        "rows_produced_per_join": 157,
+                        "filtered": "11.11",
+                        "cost_info": {
+                          "read_cost": "0.59",
+                          "eval_cost": "15.73",
+                          "prefix_cost": "142.19",
+                          "data_read_per_join": "9K"
+                        },
+                        "used_columns": [
+                          "archivo_id",
+                          "id_original",
+                          "fecha_literal"
+                        ],
+                        "attached_condition": "((`administracion_bases_datos_prueba_f6`.`f`.`fecha_literal` >= '2022-01-01T00:00:00') and (`administracion_bases_datos_prueba_f6`.`f`.`fecha_literal` < '2023-01-01T00:00:00'))"
+                      }
+                    },
+                    {
+                      "table": {
+                        "table_name": "v",
+                        "access_type": "ref",
+                        "possible_keys": [
+                          "PRIMARY",
+                          "ix_f12"
+                        ],
+                        "key": "PRIMARY",
+                        "used_key_parts": [
+                          "archivo_id",
+                          "id_original"
+                        ],
+                        "key_length": "42",
+                        "ref": [
+                          "const",
+                          "administracion_bases_datos_prueba_f6.f.id_original"
+                        ],
+                        "rows_examined_per_scan": 30,
+                        "rows_produced_per_join": 4791,
+                        "filtered": "100.00",
+                        "cost_info": {
+                          "read_cost": "40.54",
+                          "eval_cost": "479.19",
+                          "prefix_cost": "661.92",
+                          "data_read_per_join": "823K"
+                        },
+                        "used_columns": [
+                          "archivo_id",
+                          "id_original",
+                          "encabezado_original",
+                          "valor_reportado"
+                        ]
+                      }
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}
